@@ -12,3 +12,5 @@
 - [ ] Run app-verify live https://c4epress.com after DNS
 - [ ] Gap: GitHub Pages cannot set HSTS or security headers (checklist line 75); move to Cloudflare if it matters
 - [x] C4E Press color logo, The Dhandha Manual as forthcoming title, author bio (2026-12-13)
+- [x] IndexNow key added, 3 URLs pinged to Bing (202) — 2026-12-13
+- [ ] Add site to Google Search Console + Bing Webmaster Tools (SG, needs his Google login)
