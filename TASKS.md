@@ -6,8 +6,9 @@
 - [x] GitHub Pages on, custom domain c4epress.com set (2026-12-12)
 
 ## Open
-- [ ] SG: point GoDaddy DNS at GitHub Pages (4 A records + www CNAME)
-- [ ] Turn on Enforce HTTPS once the certificate issues
-- [ ] SG: set up hello@c4epress.com forwarding in GoDaddy
+- [x] GoDaddy DNS pointed at GitHub Pages (2026-12-13)
+- [x] HTTPS enforced (2026-12-13)
+- [ ] hello@c4epress.com forwarding via ImprovMX (DNS added 2026-12-13, SG to create account)
 - [ ] Run app-verify live https://c4epress.com after DNS
 - [ ] Gap: GitHub Pages cannot set HSTS or security headers (checklist line 75); move to Cloudflare if it matters
+- [x] C4E Press color logo, The Dhandha Manual as forthcoming title, author bio (2026-12-13)

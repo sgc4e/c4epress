@@ -19,3 +19,16 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 footer{padding:2rem 1.25rem 3rem;color:var(--muted);font-size:.85rem}
 footer a{color:var(--muted)}
 @media (max-width:480px){html{font-size:17px}h1{font-size:2rem}}
+.lockup{display:flex;align-items:center;gap:.9rem;margin:0}
+.lockup img{display:block}
+.lockup span{font-family:"Helvetica Neue",Arial,sans-serif;font-weight:700;letter-spacing:.35em;font-size:.8rem;color:#6b6b6b}
+.book{display:grid;grid-template-columns:12rem 1fr;gap:1.5rem;align-items:start;margin:1.5rem 0}
+.book img,.author img{width:100%;height:auto;display:block}
+.book img{border:1px solid var(--rule)}
+.sub{font-style:italic;margin:.1rem 0}
+.byline,.meta{color:var(--muted);font-size:.9rem;margin:.25rem 0}
+blockquote{margin:1.25rem 0;padding:0}
+blockquote p{font-style:italic;margin:0}
+cite{display:block;font-style:normal;font-size:.85rem;color:var(--muted);margin-top:.25rem}
+.author{display:grid;grid-template-columns:8rem 1fr;gap:1.25rem;align-items:start;margin-top:2rem}
+@media (max-width:560px){.book,.author{grid-template-columns:1fr}.book img{max-width:14rem}.author img{max-width:9rem}}
