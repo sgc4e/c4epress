@@ -27,7 +27,7 @@ FOOT = ('<footer class="site"><p class="mark">C4E Press</p><p>Books about people
         '<p><a href="/what-we-publish/biographies-and-memoirs/">Biographies and memoirs</a> · <a href="/what-we-publish/founder-and-business-books/">Founder and business books</a> · '
         '<a href="/what-we-publish/corporate-histories/">Corporate histories</a></p>'
         '<p><a href="mailto:hello@c4epress.com">hello@c4epress.com</a> · <a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a></p>'
-        '<p>Also from C4E: <a href="https://sgwashere.com/">sgwashere.com</a>, biographies by Saurabh Garg · <a href="https://c4e.in/">c4e.in</a></p>'
+        '<p>Also from C4E: <a href="https://sgwashere.com/">sgwashere.com</a>, biographies by Saurabh Garg · <a href="https://c4etalent.com/writers">C4E Talent writers</a> · <a href="https://c4e.in/">c4e.in</a></p>'
         '<p class="small">C4E Press is an imprint of <a href="https://c4e.in/">C4E</a>.</p></footer>')
 
 def build(src, override=None):

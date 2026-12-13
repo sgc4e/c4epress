@@ -22,7 +22,7 @@
 - [x] Privacy updated for FormSubmit and ImprovMX; sitemap now 11 URLs (2026-12-13)
 - [x] SG picked direction B; now sitewide, /direction-b/ removed (2026-12-13)
 - [x] Footer and About link sgwashere.com and c4e.in (2026-12-13)
-- [ ] Link C4E Talent writers page: no such page on c4etalent.com yet
+- [x] Link C4E Talent writers page (c4etalent.com/writers, built 13 Dec) from footer and About (2026-12-13)
 - [ ] Activate FormSubmit: first form send triggers a confirm email to hello@ (SG clicks it)
 - [ ] Analytics (Cloudflare Web Analytics or Plausible, cookieless) — needs an account
 - [ ] Real photography: printed book, notebooks, author portraits
