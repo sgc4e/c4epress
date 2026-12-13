@@ -30,3 +30,4 @@
 - [ ] Phase 2: catalogue and CMS once there are 3+ books
 - [ ] Self-host direction B fonts (Libre Baskerville + a Gill Sans substitute) so Windows/Android match Mac; SG said not now (2026-12-13)
 - [x] Design polish pass (17-tip list): warm grey, nowrap buttons, selection colour, focus on dark, no sideways scroll, bigger small text, hanging quotes, balanced headings, 1200x630 share image (2026-12-13)
+- [~] Homepage headline left-aligned (tip 1): reverted, SG wants the direction B centred hero (2026-12-13)
