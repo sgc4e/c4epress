@@ -1,0 +1,84 @@
+#!/usr/bin/env python3
+"""Wrap each pages/*.html body in the shared head, nav and footer.
+
+A page file starts with header lines until a blank line:
+  path: /about/
+  title: About | C4E Press
+  description: ...
+  image: /img/x.jpg        (optional)
+  class: dir-b             (optional body class)
+  noindex: 1               (optional)
+  schema: {...json...}     (optional, repeatable)
+Output goes to <path>index.html at the repo root. Run: python3 build.py
+"""
+import html, pathlib
+
+ROOT = pathlib.Path(__file__).parent
+SITE = "https://c4epress.com"
+NAV = [("/what-we-publish/", "What we publish"), ("/books/the-dhandha-manual/", "Books"),
+       ("/how-it-works/", "How it works"), ("/about/", "About")]
+
+def nav(path):
+    links = "".join(f'<a href="{h}"{" aria-current=\"page\"" if path.startswith(h) else ""}>{t}</a>' for h, t in NAV)
+    return (f'<header class="site"><a class="lockup" href="/"><img src="/img/c4e-logo.jpg" alt="C4E" width="40" height="40"><span>PRESS</span></a>'
+            f'<nav aria-label="Main">{links}<a class="cta" href="/contact/">Tell us your story</a></nav></header>')
+
+FOOT = ('<footer class="site"><p class="mark">C4E Press</p><p>Books about people who built something.</p>'
+        '<p><a href="/what-we-publish/biographies-and-memoirs/">Biographies and memoirs</a> · <a href="/what-we-publish/founder-and-business-books/">Founder and business books</a> · '
+        '<a href="/what-we-publish/corporate-histories/">Corporate histories</a></p>'
+        '<p><a href="mailto:hello@c4epress.com">hello@c4epress.com</a> · <a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a></p>'
+        '<p class="small">C4E Press is an imprint of C4E.</p></footer>')
+
+def build(src, override=None):
+    head, body = src.read_text().split("\n\n", 1)
+    meta, schemas = {}, []
+    for line in head.splitlines():
+        k, v = line.split(": ", 1)
+        (schemas.append(v) if k == "schema" else meta.__setitem__(k, v))
+    meta.update(override or {})
+    path = meta["path"]
+    img = SITE + meta.get("image", "/img/dhandha-manual-cover.jpg")
+    e = html.escape
+    out = f"""<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(meta['title'])}</title>
+<meta name="description" content="{e(meta['description'])}">
+<link rel="canonical" href="{SITE}{path}">
+{'<meta name="robots" content="noindex">' if meta.get('noindex') else ''}
+<meta property="og:title" content="{e(meta['title'])}">
+<meta property="og:description" content="{e(meta['description'])}">
+<meta property="og:url" content="{SITE}{path}">
+<meta property="og:type" content="website">
+<meta property="og:image" content="{img}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/c4e-logo.jpg">
+<link rel="stylesheet" href="/style.css">
+{''.join(f'<script type="application/ld+json">{s}</script>' for s in schemas)}
+</head>
+<body class="{meta.get('class', '')}">
+<a class="skip" href="#main">Skip to content</a>
+{nav(path)}
+<main id="main">
+{body.strip()}
+</main>
+{FOOT}
+</body>
+</html>
+"""
+    dest = ROOT / (path.strip("/") + ("" if path.endswith(".html") else "/index.html")).lstrip("/")
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_text(out)
+    return path, meta.get("noindex")
+
+if __name__ == "__main__":
+    built = [build(p) for p in sorted((ROOT / "pages").glob("*.html"))]
+    # Direction B: same homepage copy, other typography and layout. Not indexed.
+    built.append(build(ROOT / "pages" / "home.html", {"path": "/direction-b/", "class": "dir-b", "noindex": "1"}))
+    urls = [p for p, n in built if not n]
+    (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "".join(f"<url><loc>{SITE}{u}</loc></url>\n" for u in sorted(urls)) + "</urlset>\n")
+    assert all("—" not in (ROOT / "pages" / p.name).read_text() for p in (ROOT / "pages").glob("*.html")), "em dash in copy"
+    print("built", len(built), "pages")

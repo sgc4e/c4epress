@@ -1,3 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /pages/
+Disallow: /direction-b/
 Sitemap: https://c4epress.com/sitemap.xml

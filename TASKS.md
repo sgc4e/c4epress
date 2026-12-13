@@ -12,6 +12,17 @@
 - [ ] Run app-verify live https://c4epress.com after DNS
 - [ ] Gap: GitHub Pages cannot set HSTS or security headers (checklist line 75); move to Cloudflare if it matters
 - [x] C4E Press color logo, The Dhandha Manual as forthcoming title, author bio (2026-12-13)
-- [x] IndexNow key added, 3 URLs pinged to Bing (202) — 2026-12-13
-- [x] Google Search Console: domain property verified (TXT at GoDaddy, account septemberthe22nd@gmail.com), sitemap submitted (3 pages), homepage indexing requested — 2026-12-13
-- [x] Bing Webmaster Tools: site verified via BingSiteAuth.xml, sitemap submitted — 2026-12-13
+- [x] IndexNow key added, 3 URLs pinged to Bing (202) (2026-12-13)
+- [x] Google Search Console: domain property verified (TXT at GoDaddy, account septemberthe22nd@gmail.com), sitemap submitted (3 pages), homepage indexing requested (2026-12-13)
+- [x] Bing Webmaster Tools: site verified via BingSiteAuth.xml, sitemap submitted (2026-12-13)
+
+## Phase 1 redesign (from the website brief, 13 Dec 2026)
+- [x] Multi-page site: homepage in 7 sections, 3 service pages, How it works, About, Dhandha Manual book page, Contact form, thanks page (2026-12-13)
+- [x] Two homepage directions: A at / (Iowan + Avenir), B at /direction-b/ (Baskerville + Gill Sans, noindex) (2026-12-13)
+- [x] Privacy updated for FormSubmit and ImprovMX; sitemap now 11 URLs (2026-12-13)
+- [ ] SG picks direction A or B; delete the loser
+- [ ] Activate FormSubmit: first form send triggers a confirm email to hello@ (SG clicks it)
+- [ ] Analytics (Cloudflare Web Analytics or Plausible, cookieless) — needs an account
+- [ ] Real photography: printed book, notebooks, author portraits
+- [ ] Hareesh's OK for excerpts on the book page
+- [ ] Phase 2: catalogue and CMS once there are 3+ books
