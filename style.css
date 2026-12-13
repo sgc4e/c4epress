@@ -122,3 +122,5 @@ p,li{text-wrap:pretty}
 /* 13. finish: no label under 15px; the lockup word reads at 14px+ */
 .label{font-size:.9rem;font-weight:600;letter-spacing:.12em}
 .lockup span{font-size:.85rem}
+nav{font-size:1rem}
+@media (max-width:760px){nav{font-size:.92rem}}
