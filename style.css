@@ -88,10 +88,8 @@ footer .mark{font-family:var(--serif);font-size:1.2rem;color:var(--ink);margin:0
 }
 
 /* Catalogue look (direction B, chosen 13 Dec 2026): centred homepage hero, black band for the book, ledger rules. */
-.home .hero{padding:6rem 0 3rem;text-align:center}
-.home .hero h1{font-size:clamp(2.6rem,7vw,5rem);max-width:52rem;margin:0 auto 1.5rem}
-.home .hero .lede{margin:0 auto}
-.home .hero .ctas{justify-content:center}
+.home .hero{padding:6rem 0 3rem}
+.home .hero h1{font-size:clamp(2.6rem,7vw,5rem);max-width:52rem;margin:0 0 1.5rem}
 .band{background:var(--ink);color:var(--paper);margin:0 calc(50% - 50vw);padding:5rem calc(50vw - 50%);border:0}
 .band .book{max-width:60rem;margin:0 auto}
 .band a{color:var(--paper)}
