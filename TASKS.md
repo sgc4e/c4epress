@@ -8,7 +8,7 @@
 ## Open
 - [x] GoDaddy DNS pointed at GitHub Pages (2026-12-13)
 - [x] HTTPS enforced (2026-12-13)
-- [ ] hello@c4epress.com forwarding via ImprovMX (DNS added 2026-12-13, SG to create account)
+- [x] hello@c4epress.com forwards to sg@c4e.in via ImprovMX free plan, DNS checks green (2026-12-13)
 - [ ] Run app-verify live https://c4epress.com after DNS
 - [ ] Gap: GitHub Pages cannot set HSTS or security headers (checklist line 75); move to Cloudflare if it matters
 - [x] C4E Press color logo, The Dhandha Manual as forthcoming title, author bio (2026-12-13)
