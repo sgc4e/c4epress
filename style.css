@@ -119,3 +119,6 @@ blockquote p{text-indent:-.42em;hanging-punctuation:first}
 /* headings break evenly, body avoids orphans */
 h1,h2,h3{text-wrap:balance}
 p,li{text-wrap:pretty}
+/* 13. finish: no label under 15px; the lockup word reads at 14px+ */
+.label{font-size:.9rem;font-weight:600;letter-spacing:.12em}
+.lockup span{font-size:.85rem}
