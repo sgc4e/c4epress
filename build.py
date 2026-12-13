@@ -11,10 +11,12 @@ A page file starts with header lines until a blank line:
   schema: {...json...}     (optional, repeatable)
 Output goes to <path>index.html at the repo root. Run: python3 build.py
 """
-import html, pathlib
+import hashlib, html, pathlib
 
 ROOT = pathlib.Path(__file__).parent
 SITE = "https://c4epress.com"
+# Stylesheet version from its contents, so browsers fetch a new one on every change.
+CSSV = hashlib.md5((pathlib.Path(__file__).parent / "style.css").read_bytes()).hexdigest()[:8]
 NAV = [("/what-we-publish/", "What we publish"), ("/books/the-dhandha-manual/", "Books"),
        ("/how-it-works/", "How it works"), ("/about/", "About")]
 
@@ -58,7 +60,7 @@ def build(src, override=None):
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/img/c4e-logo.jpg">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css?v={CSSV}">
 {''.join(f'<script type="application/ld+json">{s}</script>' for s in schemas)}
 </head>
 <body class="{meta.get('class', '')}">
