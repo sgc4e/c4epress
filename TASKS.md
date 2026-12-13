@@ -14,4 +14,4 @@
 - [x] C4E Press color logo, The Dhandha Manual as forthcoming title, author bio (2026-12-13)
 - [x] IndexNow key added, 3 URLs pinged to Bing (202) — 2026-12-13
 - [x] Google Search Console: domain property verified (TXT at GoDaddy, account septemberthe22nd@gmail.com), sitemap submitted (3 pages), homepage indexing requested — 2026-12-13
-- [ ] Bing Webmaster Tools: import from GSC (needs SG sign-in)
+- [x] Bing Webmaster Tools: site verified via BingSiteAuth.xml, sitemap submitted — 2026-12-13
