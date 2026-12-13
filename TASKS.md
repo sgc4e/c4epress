@@ -20,7 +20,9 @@
 - [x] Multi-page site: homepage in 7 sections, 3 service pages, How it works, About, Dhandha Manual book page, Contact form, thanks page (2026-12-13)
 - [x] Two homepage directions: A at / (Iowan + Avenir), B at /direction-b/ (Baskerville + Gill Sans, noindex) (2026-12-13)
 - [x] Privacy updated for FormSubmit and ImprovMX; sitemap now 11 URLs (2026-12-13)
-- [ ] SG picks direction A or B; delete the loser
+- [x] SG picked direction B; now sitewide, /direction-b/ removed (2026-12-13)
+- [x] Footer and About link sgwashere.com and c4e.in (2026-12-13)
+- [ ] Link C4E Talent writers page: no such page on c4etalent.com yet
 - [ ] Activate FormSubmit: first form send triggers a confirm email to hello@ (SG clicks it)
 - [ ] Analytics (Cloudflare Web Analytics or Plausible, cookieless) — needs an account
 - [ ] Real photography: printed book, notebooks, author portraits

@@ -27,7 +27,8 @@ FOOT = ('<footer class="site"><p class="mark">C4E Press</p><p>Books about people
         '<p><a href="/what-we-publish/biographies-and-memoirs/">Biographies and memoirs</a> · <a href="/what-we-publish/founder-and-business-books/">Founder and business books</a> · '
         '<a href="/what-we-publish/corporate-histories/">Corporate histories</a></p>'
         '<p><a href="mailto:hello@c4epress.com">hello@c4epress.com</a> · <a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a></p>'
-        '<p class="small">C4E Press is an imprint of C4E.</p></footer>')
+        '<p>Also from C4E: <a href="https://sgwashere.com/">sgwashere.com</a>, biographies by Saurabh Garg · <a href="https://c4e.in/">c4e.in</a></p>'
+        '<p class="small">C4E Press is an imprint of <a href="https://c4e.in/">C4E</a>.</p></footer>')
 
 def build(src, override=None):
     head, body = src.read_text().split("\n\n", 1)
@@ -75,8 +76,6 @@ def build(src, override=None):
 
 if __name__ == "__main__":
     built = [build(p) for p in sorted((ROOT / "pages").glob("*.html"))]
-    # Direction B: same homepage copy, other typography and layout. Not indexed.
-    built.append(build(ROOT / "pages" / "home.html", {"path": "/direction-b/", "class": "dir-b", "noindex": "1"}))
     urls = [p for p, n in built if not n]
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"<url><loc>{SITE}{u}</loc></url>\n" for u in sorted(urls)) + "</urlset>\n")

@@ -1,6 +1,6 @@
-:root{--ink:#1d1a16;--paper:#f6f1e7;--rule:#cfc4ae;--accent:#8a2a1c;--muted:#5d554a;
---serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
---sans:"Avenir Next",Avenir,"Segoe UI","Helvetica Neue",Arial,sans-serif}
+:root{--ink:#1d1a16;--paper:#f3efe6;--rule:#cfc4ae;--accent:#8a2a1c;--muted:#5d554a;
+--serif:Baskerville,"Baskerville Old Face","Libre Baskerville",Georgia,serif;
+--sans:"Gill Sans","Gill Sans MT",Calibri,sans-serif}
 *{box-sizing:border-box}
 html{font-size:17px}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.65}
@@ -87,16 +87,15 @@ footer .mark{font-family:var(--serif);font-size:1.2rem;color:var(--ink);margin:0
  section{padding:3rem 0}.hero{padding:3rem 0}
 }
 
-/* Direction B: catalogue. Gill Sans and Baskerville, a black band for the book, ledger rules. */
-.dir-b{--serif:Baskerville,"Baskerville Old Face","Libre Baskerville",Georgia,serif;--sans:"Gill Sans","Gill Sans MT",Calibri,sans-serif;--paper:#f3efe6}
-.dir-b .hero{padding:6rem 0 3rem;text-align:center}
-.dir-b .hero h1{font-size:clamp(2.6rem,7vw,5rem);max-width:52rem;margin:0 auto 1.5rem}
-.dir-b .hero .lede{margin:0 auto}
-.dir-b .hero .ctas{justify-content:center}
-.dir-b .band{background:var(--ink);color:var(--paper);margin:0 calc(50% - 50vw);padding:5rem calc(50vw - 50%);border:0}
-.dir-b .band .book{max-width:60rem;margin:0 auto}
-.dir-b .band a{color:var(--paper)}
-.dir-b .band .label,.dir-b .band .meta{color:#b9ae99}
-.dir-b .three>div,.dir-b .four>div{border-top:2px solid var(--ink);padding-top:1rem}
-.dir-b h3{text-transform:uppercase;font-family:var(--sans);font-size:.95rem;letter-spacing:.12em}
-.dir-b .hero.split{display:block}.dir-b .hero .cover{display:none}
+/* Catalogue look (direction B, chosen 13 Dec 2026): centred homepage hero, black band for the book, ledger rules. */
+.home .hero{padding:6rem 0 3rem;text-align:center}
+.home .hero h1{font-size:clamp(2.6rem,7vw,5rem);max-width:52rem;margin:0 auto 1.5rem}
+.home .hero .lede{margin:0 auto}
+.home .hero .ctas{justify-content:center}
+.band{background:var(--ink);color:var(--paper);margin:0 calc(50% - 50vw);padding:5rem calc(50vw - 50%);border:0}
+.band .book{max-width:60rem;margin:0 auto}
+.band a{color:var(--paper)}
+.band .label,.band .meta{color:#b9ae99}
+.three>div,.four>div{border-top:2px solid var(--ink);padding-top:1rem}
+h3{text-transform:uppercase;font-family:var(--sans);font-size:.95rem;letter-spacing:.12em}
+.home .hero.split{display:block}.home .hero .cover{display:none}
