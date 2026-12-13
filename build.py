@@ -38,7 +38,7 @@ def build(src, override=None):
         (schemas.append(v) if k == "schema" else meta.__setitem__(k, v))
     meta.update(override or {})
     path = meta["path"]
-    img = SITE + meta.get("image", "/img/dhandha-manual-cover.jpg")
+    img = SITE + meta.get("image", "/img/og.jpg")
     e = html.escape
     out = f"""<!DOCTYPE html>
 <html lang="en-IN">
@@ -54,6 +54,8 @@ def build(src, override=None):
 <meta property="og:url" content="{SITE}{path}">
 <meta property="og:type" content="website">
 <meta property="og:image" content="{img}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/img/c4e-logo.jpg">
 <link rel="stylesheet" href="/style.css">

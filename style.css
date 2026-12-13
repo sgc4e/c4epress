@@ -99,3 +99,23 @@ footer .mark{font-family:var(--serif);font-size:1.2rem;color:var(--ink);margin:0
 .three>div,.four>div{border-top:2px solid var(--ink);padding-top:1rem}
 h3{text-transform:uppercase;font-family:var(--sans);font-size:.95rem;letter-spacing:.12em}
 .home .hero.split{display:block}.home .hero .cover{display:none}
+
+/* Polish pass (13 Dec 2026) */
+/* 4. one hue: the lockup grey was neutral, now the warm muted */
+.lockup span{color:var(--muted)}
+/* 5. buttons never wrap */
+.btn,nav a.cta{white-space:nowrap}
+/* 9. selection in the house colour */
+::selection{background:var(--accent);color:var(--paper)}
+/* 11. focus ring visible on the dark band and closing block too */
+.ask a:focus-visible,.ask .btn:focus-visible,.band a:focus-visible{outline-color:var(--paper)}
+/* 12. full-bleed band must not cause sideways scroll */
+html,body{overflow-x:clip}
+/* 13. no thin small text */
+.label{font-size:.8rem;letter-spacing:.14em}
+.small,.meta,cite,footer.site{font-size:.92rem}
+/* 17. hang the opening quote mark outside the text edge */
+blockquote p{text-indent:-.42em;hanging-punctuation:first}
+/* headings break evenly, body avoids orphans */
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
