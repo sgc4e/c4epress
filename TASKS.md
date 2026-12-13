@@ -28,3 +28,4 @@
 - [ ] Real photography: printed book, notebooks, author portraits
 - [ ] Hareesh's OK for excerpts on the book page
 - [ ] Phase 2: catalogue and CMS once there are 3+ books
+- [ ] Self-host direction B fonts (Libre Baskerville + a Gill Sans substitute) so Windows/Android match Mac; SG said not now (2026-12-13)
