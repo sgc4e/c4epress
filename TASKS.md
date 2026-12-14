@@ -32,3 +32,4 @@
 - [x] Design polish pass (17-tip list): warm grey, nowrap buttons, selection colour, focus on dark, no sideways scroll, bigger small text, hanging quotes, balanced headings, 1200x630 share image (2026-12-13)
 - [~] Homepage headline left-aligned (tip 1): reverted, SG wants the direction B centred hero (2026-12-13)
 - [x] Tip 13 finished: labels 15px semibold, PRESS lockup 14.5px (2026-12-13)
+- [x] Editing pipeline: GitHub Actions builds pages/ into _site and deploys on every push to master; generated pages no longer committed; README is the editing guide (2026-12-14)

@@ -9,11 +9,16 @@ A page file starts with header lines until a blank line:
   class: dir-b             (optional body class)
   noindex: 1               (optional)
   schema: {...json...}     (optional, repeatable)
-Output goes to <path>index.html at the repo root. Run: python3 build.py
+Output goes to _site/ (pages, sitemap and the static files below).
+Run: python3 build.py   Preview: python3 -m http.server -d _site 8000
+GitHub Actions runs this on every push to master and publishes _site.
 """
-import hashlib, html, pathlib
+import hashlib, html, pathlib, shutil
 
 ROOT = pathlib.Path(__file__).parent
+OUT = ROOT / "_site"
+# Copied as they are. Add a file or folder here to publish it.
+STATIC = ["img", "style.css", "CNAME", "robots.txt", "BingSiteAuth.xml", "1178cf888815c26910a3aeb4092f2708.txt"]
 SITE = "https://c4epress.com"
 # Stylesheet version from its contents, so browsers fetch a new one on every change.
 CSSV = hashlib.md5((pathlib.Path(__file__).parent / "style.css").read_bytes()).hexdigest()[:8]
@@ -73,15 +78,20 @@ def build(src, override=None):
 </body>
 </html>
 """
-    dest = ROOT / (path.strip("/") + ("" if path.endswith(".html") else "/index.html")).lstrip("/")
+    dest = OUT / (path.strip("/") + ("" if path.endswith(".html") else "/index.html")).lstrip("/")
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(out)
     return path, meta.get("noindex")
 
 if __name__ == "__main__":
+    shutil.rmtree(OUT, ignore_errors=True)
+    OUT.mkdir()
+    for name in STATIC:
+        src = ROOT / name
+        (shutil.copytree if src.is_dir() else shutil.copy2)(src, OUT / name)
     built = [build(p) for p in sorted((ROOT / "pages").glob("*.html"))]
     urls = [p for p, n in built if not n]
-    (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"<url><loc>{SITE}{u}</loc></url>\n" for u in sorted(urls)) + "</urlset>\n")
     assert all("—" not in (ROOT / "pages" / p.name).read_text() for p in (ROOT / "pages").glob("*.html")), "em dash in copy"
     print("built", len(built), "pages")
