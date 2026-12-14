@@ -33,3 +33,5 @@
 - [~] Homepage headline left-aligned (tip 1): reverted, SG wants the direction B centred hero (2026-12-13)
 - [x] Tip 13 finished: labels 15px semibold, PRESS lockup 14.5px (2026-12-13)
 - [x] Editing pipeline: GitHub Actions builds pages/ into _site and deploys on every push to master; generated pages no longer committed; README is the editing guide (2026-12-14)
+- [x] Mailed vv@c4e.in asking for her GitHub username (2026-12-14)
+- [ ] Add vv@c4e.in's GitHub account to sgc4e/c4epress with write access, once she replies
