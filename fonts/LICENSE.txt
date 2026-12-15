@@ -1,2 +1,2 @@
-Instrument Serif, Instrument Sans (Instrument) and IBM Plex Mono (IBM), from Google Fonts.
-All three are under the SIL Open Font License 1.1: https://openfontlicense.org
+Literata (TypeTogether, for Google), from Google Fonts. Variable: weight 200-900, optical size 7-72, roman and italic.
+SIL Open Font License 1.1: https://openfontlicense.org

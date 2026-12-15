@@ -48,4 +48,9 @@
 - [x] Book page rebuilt as a catalogue page: sticky 3D book, description, details, editorial note, author, quotes (2026-12-15)
 - [x] New nav (Books, Publish with us, How it works, About, Contact) and footer with the mission line (2026-12-15)
 - [x] SG approved; pushed live (2026-12-15)
-- [ ] Swap the drawn 3D spine for a photo of the printed book once copies exist
+- [~] Swap the drawn 3D spine for a photo — dropped, the 3D book was removed in the light redesign
+
+## Light redesign from scratch (15 Dec 2026, SG: "make it light, fonts look AI-made")
+- [x] Literata replaces Instrument Serif, Instrument Sans and Plex Mono (old font files deleted) (2026-12-15)
+- [x] Light paper sitewide, one accent (C4E red), homepage and book page laid out as an open book spread, catalogue ledger, two paths to publish, colophon footer; 3D book and dark theme removed (2026-12-15)
+- [x] SG approved; pushed live (2026-12-15)

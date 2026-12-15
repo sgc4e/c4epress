@@ -27,20 +27,18 @@ NAV = [("/books/the-dhandha-manual/", "Books"), ("/what-we-publish/", "Publish w
 
 def nav(path):
     links = "".join(f'<a href="{h}"{" aria-current=\"page\"" if path.startswith(h) else ""}>{t}</a>' for h, t in NAV)
-    return (f'<header class="site"><a class="lockup" href="/"><img src="/img/c4e-logo.jpg" alt="C4E" width="30" height="30"><span>PRESS</span></a>'
+    return (f'<header class="site"><a class="lockup" href="/"><img src="/img/c4e-logo.jpg" alt="C4E" width="28" height="28"><span>Press</span></a>'
             f'<nav aria-label="Main">{links}</nav></header>')
 
-FOOT = ('<footer class="site"><div class="mission"><p>A life gets told at dinner tables, in speeches and in interviews. '
-        'Then the person retires, or dies, and the story goes with them. C4E Press publishes the ones that deserve a book.</p></div>'
-        '<div class="cols">'
-        '<div><h2>Books</h2><p><a href="/books/the-dhandha-manual/">No. 001 The Dhandha Manual</a></p></div>'
-        '<div><h2>Publish with us</h2><p><a href="/what-we-publish/biographies-and-memoirs/">Biographies and memoirs</a></p>'
-        '<p><a href="/what-we-publish/founder-and-business-books/">Founder and business books</a></p>'
-        '<p><a href="/what-we-publish/corporate-histories/">Corporate histories</a></p><p><a href="/how-it-works/">How it works</a></p></div>'
-        '<div><h2>Also from C4E</h2><p><a href="https://sgwashere.com/">sgwashere.com</a></p><p><a href="https://c4etalent.com/writers">C4E Talent writers</a></p><p><a href="https://c4e.in/">c4e.in</a></p></div>'
-        '<div><h2>C4E Press</h2><p><a href="mailto:hello@c4epress.com">hello@c4epress.com</a></p><p><a href="/about/">About</a></p>'
-        '<p><a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a></p><p>An imprint of <a href="https://c4e.in/">C4E</a></p></div>'
-        '</div></footer>')
+FOOT = ('<footer class="site"><img class="mark" src="/img/c4e-logo.jpg" alt="" width="36" height="36">'
+        '<p class="mission">A life gets told at dinner tables, in speeches and in interviews. Then the person retires, or dies, '
+        'and the story goes with them. C4E Press publishes the ones that deserve a book.</p>'
+        '<p class="links"><a href="/books/the-dhandha-manual/">The Dhandha Manual</a><a href="/what-we-publish/biographies-and-memoirs/">Biographies and memoirs</a>'
+        '<a href="/what-we-publish/founder-and-business-books/">Founder and business books</a><a href="/what-we-publish/corporate-histories/">Corporate histories</a>'
+        '<a href="/how-it-works/">How it works</a><a href="/about/">About</a><a href="mailto:hello@c4epress.com">hello@c4epress.com</a></p>'
+        '<p class="colophon">Set in Literata. C4E Press is an imprint of <a href="https://c4e.in/">C4E</a>. Also from C4E: '
+        '<a href="https://sgwashere.com/">sgwashere.com</a>, <a href="https://c4etalent.com/writers">C4E Talent writers</a>. '
+        '<a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a></p></footer>')
 
 def build(src, override=None):
     head, body = src.read_text().split("\n\n", 1)
@@ -70,8 +68,7 @@ def build(src, override=None):
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/img/c4e-logo.jpg">
-<link rel="preload" href="/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css?v={CSSV}">
 {''.join(f'<script type="application/ld+json">{s}</script>' for s in schemas)}
 </head>
