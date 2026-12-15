@@ -39,3 +39,13 @@
 ## Publisher-first positioning (friend feedback, 15 Dec 2026)
 - [x] Reframe site as a publishing house; ghostwriting becomes an optional "if you want a writer" service; contact form asks if the book is written; CTA now "Publish with us" (2026-12-15)
 - [x] Pushed to master, live (2026-12-15)
+
+## Stripe Press-inspired redesign (15 Dec 2026)
+- [x] Studied stripe.press home and book pages in full; wrote the design principles at the top of style.css (2026-12-15)
+- [x] Self-hosted fonts: Instrument Serif, Instrument Sans, IBM Plex Mono (OFL, 76 KB) in fonts/ (2026-12-15)
+- [x] New look sitewide: book pages in the Dhandha colour world (ink + marigold), press pages on paper, mono catalogue labels, ruled rows instead of cards (2026-12-15)
+- [x] Homepage opens on The Dhandha Manual as a 3D book; shelf of spines (No. 001 + one in preparation); publish-with-us block (2026-12-15)
+- [x] Book page rebuilt as a catalogue page: sticky 3D book, description, details, editorial note, author, quotes (2026-12-15)
+- [x] New nav (Books, Publish with us, How it works, About, Contact) and footer with the mission line (2026-12-15)
+- [x] SG approved; pushed live (2026-12-15)
+- [ ] Swap the drawn 3D spine for a photo of the printed book once copies exist

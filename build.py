@@ -18,24 +18,29 @@ import hashlib, html, pathlib, shutil
 ROOT = pathlib.Path(__file__).parent
 OUT = ROOT / "_site"
 # Copied as they are. Add a file or folder here to publish it.
-STATIC = ["img", "style.css", "CNAME", "robots.txt", "BingSiteAuth.xml", "1178cf888815c26910a3aeb4092f2708.txt"]
+STATIC = ["img", "fonts", "style.css", "CNAME", "robots.txt", "BingSiteAuth.xml", "1178cf888815c26910a3aeb4092f2708.txt"]
 SITE = "https://c4epress.com"
 # Stylesheet version from its contents, so browsers fetch a new one on every change.
 CSSV = hashlib.md5((pathlib.Path(__file__).parent / "style.css").read_bytes()).hexdigest()[:8]
-NAV = [("/what-we-publish/", "What we publish"), ("/books/the-dhandha-manual/", "Books"),
-       ("/how-it-works/", "How it works"), ("/about/", "About")]
+NAV = [("/books/the-dhandha-manual/", "Books"), ("/what-we-publish/", "Publish with us"),
+       ("/how-it-works/", "How it works"), ("/about/", "About"), ("/contact/", "Contact")]
 
 def nav(path):
     links = "".join(f'<a href="{h}"{" aria-current=\"page\"" if path.startswith(h) else ""}>{t}</a>' for h, t in NAV)
-    return (f'<header class="site"><a class="lockup" href="/"><img src="/img/c4e-logo.jpg" alt="C4E" width="40" height="40"><span>PRESS</span></a>'
-            f'<nav aria-label="Main">{links}<a class="cta" href="/contact/">Publish with us</a></nav></header>')
+    return (f'<header class="site"><a class="lockup" href="/"><img src="/img/c4e-logo.jpg" alt="C4E" width="30" height="30"><span>PRESS</span></a>'
+            f'<nav aria-label="Main">{links}</nav></header>')
 
-FOOT = ('<footer class="site"><p class="mark">C4E Press</p><p>Books about people who built something.</p>'
-        '<p><a href="/what-we-publish/biographies-and-memoirs/">Biographies and memoirs</a> · <a href="/what-we-publish/founder-and-business-books/">Founder and business books</a> · '
-        '<a href="/what-we-publish/corporate-histories/">Corporate histories</a></p>'
-        '<p><a href="mailto:hello@c4epress.com">hello@c4epress.com</a> · <a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a></p>'
-        '<p>Also from C4E: <a href="https://sgwashere.com/">sgwashere.com</a>, biographies by Saurabh Garg · <a href="https://c4etalent.com/writers">C4E Talent writers</a> · <a href="https://c4e.in/">c4e.in</a></p>'
-        '<p class="small">C4E Press is an imprint of <a href="https://c4e.in/">C4E</a>.</p></footer>')
+FOOT = ('<footer class="site"><div class="mission"><p>A life gets told at dinner tables, in speeches and in interviews. '
+        'Then the person retires, or dies, and the story goes with them. C4E Press publishes the ones that deserve a book.</p></div>'
+        '<div class="cols">'
+        '<div><h2>Books</h2><p><a href="/books/the-dhandha-manual/">No. 001 The Dhandha Manual</a></p></div>'
+        '<div><h2>Publish with us</h2><p><a href="/what-we-publish/biographies-and-memoirs/">Biographies and memoirs</a></p>'
+        '<p><a href="/what-we-publish/founder-and-business-books/">Founder and business books</a></p>'
+        '<p><a href="/what-we-publish/corporate-histories/">Corporate histories</a></p><p><a href="/how-it-works/">How it works</a></p></div>'
+        '<div><h2>Also from C4E</h2><p><a href="https://sgwashere.com/">sgwashere.com</a></p><p><a href="https://c4etalent.com/writers">C4E Talent writers</a></p><p><a href="https://c4e.in/">c4e.in</a></p></div>'
+        '<div><h2>C4E Press</h2><p><a href="mailto:hello@c4epress.com">hello@c4epress.com</a></p><p><a href="/about/">About</a></p>'
+        '<p><a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a></p><p>An imprint of <a href="https://c4e.in/">C4E</a></p></div>'
+        '</div></footer>')
 
 def build(src, override=None):
     head, body = src.read_text().split("\n\n", 1)
@@ -65,6 +70,8 @@ def build(src, override=None):
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/img/c4e-logo.jpg">
+<link rel="preload" href="/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css?v={CSSV}">
 {''.join(f'<script type="application/ld+json">{s}</script>' for s in schemas)}
 </head>
