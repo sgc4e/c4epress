@@ -1,12 +1,12 @@
 path: /contact/
-title: Tell us your story | C4E Press
-description: Start a book project with C4E Press. Tell us whose story it is, what kind of book you have in mind, and when you need it.
+title: Publish with us | C4E Press
+description: Publish your book with C4E Press. Tell us about the book, how far along it is, and when you need it.
 
 <section class="hero">
 <div class="prose">
 <p class="label">Start a project</p>
-<h1>Tell us your story.</h1>
-<p class="lede">A few lines is enough. Whose story is it, and why now? Saurabh reads every one.</p>
+<h1>Tell us about your book.</h1>
+<p class="lede">A few lines is enough. Whose story is it, and how far along is the book? Saurabh reads every one.</p>
 </div>
 <form action="https://formsubmit.co/hello@c4epress.com" method="POST">
 <input type="hidden" name="_subject" value="New book enquiry from c4epress.com">
@@ -25,7 +25,14 @@ description: Start a book project with C4E Press. Tell us whose story it is, wha
 <option>Corporate history</option>
 <option>Not sure yet</option>
 </select></label>
-<label>The story, in a few lines <textarea name="story" required></textarea></label>
+<label>Is the book written?
+<select name="manuscript" required>
+<option value="">Choose one</option>
+<option>Yes, I have a manuscript</option>
+<option>Partly written</option>
+<option>Not yet, I would like a writer</option>
+</select></label>
+<label>The book, in a few lines <textarea name="story" required></textarea></label>
 <label>When would you like the book?
 <select name="timeline">
 <option>No fixed date</option>

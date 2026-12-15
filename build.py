@@ -28,7 +28,7 @@ NAV = [("/what-we-publish/", "What we publish"), ("/books/the-dhandha-manual/", 
 def nav(path):
     links = "".join(f'<a href="{h}"{" aria-current=\"page\"" if path.startswith(h) else ""}>{t}</a>' for h, t in NAV)
     return (f'<header class="site"><a class="lockup" href="/"><img src="/img/c4e-logo.jpg" alt="C4E" width="40" height="40"><span>PRESS</span></a>'
-            f'<nav aria-label="Main">{links}<a class="cta" href="/contact/">Tell us your story</a></nav></header>')
+            f'<nav aria-label="Main">{links}<a class="cta" href="/contact/">Publish with us</a></nav></header>')
 
 FOOT = ('<footer class="site"><p class="mark">C4E Press</p><p>Books about people who built something.</p>'
         '<p><a href="/what-we-publish/biographies-and-memoirs/">Biographies and memoirs</a> · <a href="/what-we-publish/founder-and-business-books/">Founder and business books</a> · '

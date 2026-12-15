@@ -35,3 +35,7 @@
 - [x] Editing pipeline: GitHub Actions builds pages/ into _site and deploys on every push to master; generated pages no longer committed; README is the editing guide (2026-12-14)
 - [x] Mailed vv@c4e.in asking for her GitHub username (2026-12-14)
 - [ ] Add vv@c4e.in's GitHub account to sgc4e/c4epress with write access, once she replies
+
+## Publisher-first positioning (friend feedback, 15 Dec 2026)
+- [x] Reframe site as a publishing house; ghostwriting becomes an optional "if you want a writer" service; contact form asks if the book is written; CTA now "Publish with us" (2026-12-15)
+- [x] Pushed to master, live (2026-12-15)
